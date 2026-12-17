@@ -22,7 +22,7 @@ CONF=${CONF:-/opt/etc/ru-routes.conf}
 [ -f "$CONF" ] && . "$CONF"
 
 ISP_IFACE=${ISP_IFACE:-eth3}
-ISP_GW=${ISP_GW:-auto}            # auto | none | <gateway address>
+ISP_GW=${ISP_GW:-none}            # none (via the interface) | auto | <gateway address>
 GEOIP=${GEOIP:-1}
 MIN_PREFIXES=${MIN_PREFIXES:-1000}
 STATE=${STATE:-/opt/var/lib/ru-routes}
@@ -158,8 +158,8 @@ iprange "$WORK/rir.cidr" "$WORK/geoip.cidr" | awk '/^[0-9.]+$/ { $0 = $0 "/32" }
 count=$(wc -l < "$WORK/list" | tr -d ' ')
 [ "$count" -ge "$MIN_PREFIXES" ] || fail "only $count prefixes generated, keeping the current routes"
 
-# Ethernet ISP: route via its gateway (the ISP router may not answer ARP for
-# arbitrary addresses); point-to-point links (PPPoE/L2TP/PPTP): via the device.
+# Routes go via the ISP interface, without the ISP gateway address. ISP_GW=auto
+# or an explicit address adds the gateway (Ethernet links only for auto).
 gw=""
 case "$ISP_GW" in
   none) ;;

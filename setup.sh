@@ -309,7 +309,7 @@ mkdir -p /opt/etc/ru-routes "$STATE"
 cat > "$CONF.new" <<EOF
 # $MARK settings (read by ru-routes-update and S02ru-routes)
 ISP_IFACE=$ISP_IFACE
-ISP_GW=auto
+ISP_GW=none
 GEOIP=1
 TABLE=$TABLE
 PRIO=$PRIO
